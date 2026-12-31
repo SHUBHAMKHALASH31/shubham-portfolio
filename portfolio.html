@@ -217,7 +217,9 @@ document.querySelectorAll('.certview').forEach(function(el){
   el.addEventListener('click',function(){
     var ov=document.createElement('div');
     ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px';
-    ov.innerHTML='<div class="certview" data-cert="'+el.getAttribute('data-cert')+'" oncontextmenu="return false" style="background:#fff;border-radius:12px;overflow:hidden;width:min(1100px,100%)"><canvas style="width:100%;display:block"></canvas></div><button style="position:absolute;top:16px;right:16px;background:#fff;border:0;border-radius:999px;width:42px;height:42px;font-size:20px;cursor:pointer">×</button>';
+    var badge=el.querySelector('img[alt="Fortinet NSE 1 Badge"]');
+    var badgeHtml=badge?'<img src="'+badge.src+'" alt="Fortinet NSE 1 Badge" style="position:absolute;top:14px;right:14px;width:min(220px,24%);pointer-events:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))">':'';
+    ov.innerHTML='<div class="certview" data-cert="'+el.getAttribute('data-cert')+'" oncontextmenu="return false" style="position:relative;background:#fff;border-radius:12px;overflow:hidden;width:min(1100px,100%)"><canvas style="width:100%;display:block"></canvas>'+badgeHtml+'</div><button style="position:absolute;top:16px;right:16px;background:#fff;border:0;border-radius:999px;width:42px;height:42px;font-size:20px;cursor:pointer">×</button>';
     document.body.appendChild(ov);
     renderCert(ov.querySelector('.certview'),2.5);
     ov.addEventListener('click',function(){ov.remove();});
